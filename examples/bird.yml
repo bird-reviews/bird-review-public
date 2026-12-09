@@ -1,0 +1,28 @@
+# bird.reviews: AI review on every pull request, using an Anthropic API key.
+# Save this file in your repository as .github/workflows/bird.yml
+# and add a repository secret named ANTHROPIC_API_KEY.
+name: bird.reviews
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: bird-reviews-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Review the pull request
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: uvx --from "git+https://github.com/bird-reviews/bird-review-public@v0.1.0" bird review
