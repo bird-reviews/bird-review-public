@@ -1,11 +1,14 @@
 # bird.reviews
 
-Open-source AI code review for pull requests. bird.reviews reads the diff, asks Claude for
-problems worth fixing, and posts one review with inline comments, only on lines GitHub
-will accept.
+<p align="center">
+  <video src="./ezgif-115bfe3415b31fd0.gif" width="700" controls muted loop>
+    Your browser does not support HTML video.
+  </video>
+</p>
 
-> Website: [bird.reviews](https://bird.reviews). Install with `pip install bird-reviews`
-> (not published yet); the command is `bird`.
+Open-source AI code review for pull requests. bird.reviews reads the diff, asks Claude for problems worth fixing, and posts one review with inline comments, only on lines GitHub will accept.
+
+> Website: [bird.reviews](https://bird.reviews). Install with `pip install bird-reviews` (not published yet); the command is `bird`.
 
 ## What it does
 
@@ -38,8 +41,7 @@ uv run --project /path/to/bird-reviews bird local --json         # machine-reada
 
 ### 2. Review a GitHub pull request without posting
 
-Create a fine-grained personal access token with **Pull requests: read and write** and
-**Contents: read** on a test repository, then:
+Create a fine-grained personal access token with **Pull requests: read and write** and **Contents: read** on a test repository, then:
 
 ```bash
 export GITHUB_TOKEN=github_pat_...
@@ -69,8 +71,7 @@ Copy [`.bird.yml.example`](.bird.yml.example) to `.bird.yml` in the repository b
 | `review_drafts` | `false` | Review draft PRs |
 | `review_bot_prs` | `false` | Review PRs opened by bots |
 
-Environment variables: `ANTHROPIC_API_KEY` (required), `GITHUB_TOKEN` or `GH_TOKEN`
-(for `review`), and `REVIEW_MODEL` to override the model.
+Environment variables: `ANTHROPIC_API_KEY` (required), `GITHUB_TOKEN` or `GH_TOKEN` (for `review`), and `REVIEW_MODEL` to override the model.
 
 ## How it works
 
