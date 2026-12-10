@@ -1,6 +1,6 @@
 # bird.reviews: AI review on every pull request, using an OpenRouter API key.
 # Save this file in your repository as .github/workflows/bird.yml
-# and add a repository secret named OPENROUTER_API_KEY.
+# and add two repository secrets: OPENROUTER_API_KEY and BIRD_SOURCE_TOKEN.
 name: bird.reviews
 
 on:
@@ -21,10 +21,19 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Allow download of bird.reviews
+        env:
+          BIRD_SOURCE_TOKEN: ${{ secrets.BIRD_SOURCE_TOKEN }}
+        run: |
+          if [ -z "$BIRD_SOURCE_TOKEN" ]; then
+            echo "::error::Add the BIRD_SOURCE_TOKEN secret (Step 2 of the bird.reviews guide)"
+            exit 1
+          fi
+          git config --global url."https://x-access-token:${BIRD_SOURCE_TOKEN}@github.com/bird-reviews/".insteadOf "https://github.com/bird-reviews/"
       - name: Review the pull request
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           ANTHROPIC_BASE_URL: https://openrouter.ai/api
           REVIEW_MODEL: anthropic/claude-sonnet-5.5
-        run: uvx --from "git+https://github.com/bird-reviews/bird-review-public@v0.1.0" bird review
+        run: uvx --from "git+https://github.com/bird-reviews/bird-reviews-app@v0.1.0" bird review
