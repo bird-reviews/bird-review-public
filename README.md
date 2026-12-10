@@ -1,9 +1,12 @@
 # bird.reviews
 
+
 <p align="center">
-  <video src="./ezgif-115bfe3415b31fd0.gif" width="700" controls muted loop>
-    Your browser does not support HTML video.
-  </video>
+  <img
+    src="https://github.com/bird-reviews/bird-review-public/blob/main/ezgif-115bfe3415b31fd0.gif?raw=true"
+    alt="bird.reviews – AI-powered code review demo"
+    width="750"
+  />
 </p>
 
 Open-source AI code review for pull requests. bird.reviews reads the diff, asks Claude for problems worth fixing, and posts one review with inline comments, only on lines GitHub will accept.
